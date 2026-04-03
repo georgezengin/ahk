@@ -84,7 +84,7 @@ Media-Keys.ahk
 
 ## 🎈 Usage
 
-### 🔊 Volume Control (Mouse + Win key)
+### 🔊 Volume Control (Win key + Mouse)
 
 | Shortcut | Action |
 |----------|--------|
@@ -95,7 +95,7 @@ Media-Keys.ahk
 
 ---
 
-### 🎵 Media Controls
+### 🎵 Media Controls  (Ctrl/Alt + Win key + Mouse)
 
 | Shortcut | Action |
 |----------|--------|
