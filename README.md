@@ -97,31 +97,32 @@ Media-Keys.ahk
 
 ### 🎵 Media Controls
 
-### Ctrl + Win
-
-- `Middle Click` → Play / Pause  
-- `Left Click` → Previous track  
-- `Right Click` → Next track  
-
-### Alt + Win
-
-- `Left Click` → Play / Pause  
-- `Right Click` → Stop  
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Win + Middle Click` | Play / Pause  |
+| `Ctrl + Win + Left Click` | Previous track  |
+| `Ctrl + Win + Right Click` | Next track  |
+| `Alt  + Win + Left Click` | Play / Pause  |
+| `Alt  + Win + Right Click` | Stop  |
 
 ---
 
 ### ⌨️ Keyboard Shortcuts
 
-- `Win + M` → Mute  
-- `Win + PgUp` → Previous track  
-- `Win + PgDn` → Next track  
-- `Ctrl + Win + P` → Play / Pause  
+| Shortcut | Action |
+|----------|--------|
+| `Win + M` | Mute  |
+| `Win + PgUp` | Previous track |
+| `Win + PgDn` | Next track  |
+| `Ctrl + Win + P` | Play / Pause |
 
 ---
 
 ### 🎤 Microphone
 
-- `Ctrl + Shift + M` → Toggle mic mute  
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Shift + M` | Toggle mic mute  |
 
 ---
 
