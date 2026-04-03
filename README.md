@@ -1,6 +1,6 @@
 <p align="center">
   <a href="#" rel="noopener">
-    <img width="200" height="200" src="https://i.imgur.com/6wj0hh6.jpg" alt="Project logo">
+    <img width="100" height="100" src="https://i.imgur.com/6wj0hh6.jpg" alt="Project logo">
   </a>
 </p>
 
@@ -8,23 +8,22 @@
 
 <div align="center">
 
-![GitHub repo size](https://img.shields.io/github/repo-size/<your-user>/<repo-name>)
-![GitHub stars](https://img.shields.io/github/stars/<your-user>/<repo-name>?style=social)
-![GitHub forks](https://img.shields.io/github/forks/<your-user>/<repo-name>?style=social)
+![GitHub repo size](https://img.shields.io/github/repo-size/georgezengin/ahk-media-keys?style=ahk-media-keys)
+![GitHub stars](https://img.shields.io/github/stars/georgezengin/ahk-media-keys?style=social)
+![GitHub forks](https://img.shields.io/github/forks/georgezengin/ahk-media-keys?style=social)
 
-![GitHub issues](https://img.shields.io/github/issues/<your-user>/<repo-name>)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/<your-user>/<repo-name>)
-
-![License](https://img.shields.io/github/license/<your-user>/<repo-name>)
+![GitHub issues](https://img.shields.io/github/issues/georgezengin/ahk-media-keys)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/georgezengin/ahk-media-keys)
 ![Status](https://img.shields.io/badge/status-active-success.svg)
+
+![License](https://img.shields.io/github/license/georgezengin/ahk-media-keys)
 
 </div>
 
 ---
 
 <p align="center">
-A collection of practical <strong>AutoHotkey v2</strong> scripts designed to streamline media control,
-volume management, and everyday desktop workflows.
+A short collection of practical <strong>AutoHotkey v2</strong> scripts designed to streamline volume management & media control for easy everyday work.
 <br>
 </p>
 
@@ -77,14 +76,14 @@ git clone https://github.com/georgezengin/ahk-media-keys.git
 Run the script:
 
 ```bash
-Media-Keys.ahk
+start ahk-media-keys\Media-Keys.ahk
 ```
 
 ---
 
 ## 🎈 Usage
 
-### 🔊 Volume Control (Mouse + Win key)
+### 🔊 Volume Control (Win key + Mouse)
 
 | Shortcut | Action |
 |----------|--------|
@@ -95,33 +94,34 @@ Media-Keys.ahk
 
 ---
 
-### 🎵 Media Controls
+### 🎵 Media Controls  (Ctrl/Alt + Win key + Mouse)
 
-### Ctrl + Win
-
-- `Middle Click` → Play / Pause  
-- `Left Click` → Previous track  
-- `Right Click` → Next track  
-
-### Alt + Win
-
-- `Left Click` → Play / Pause  
-- `Right Click` → Stop  
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Win + Middle Click` | Play / Pause  |
+| `Ctrl + Win + Left Click` | Previous track  |
+| `Ctrl + Win + Right Click` | Next track  |
+| `Alt  + Win + Left Click` | Play / Pause  |
+| `Alt  + Win + Right Click` | Stop  |
 
 ---
 
 ### ⌨️ Keyboard Shortcuts
 
-- `Win + M` → Mute  
-- `Win + PgUp` → Previous track  
-- `Win + PgDn` → Next track  
-- `Ctrl + Win + P` → Play / Pause  
+| Shortcut | Action |
+|----------|--------|
+| `Win + M` | Mute  |
+| `Win + PgUp` | Previous track |
+| `Win + PgDn` | Next track  |
+| `Ctrl + Win + P` | Play / Pause |
 
 ---
 
 ### 🎤 Microphone
 
-- `Ctrl + Shift + M` → Toggle mic mute  
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl + Shift + M` | Toggle mic mute  |
 
 ---
 
@@ -149,10 +149,7 @@ Media-Keys.ahk
 
 ## 📁 Future Plans
 
-- Modular script structure  
-- Per-app volume control  
-- Window management utilities  
-- Developer-focused automation tools  
+- Sipping margaritas at the beach 
 
 ---
 
@@ -168,7 +165,7 @@ Contributions are welcome.
 
 ## ✍️ Authors
 
-- Me 😉
+#### -> Me, Myself & AI 😉, George Zengin (georgezengin)
 
 ---
 
@@ -182,17 +179,7 @@ Contributions are welcome.
 
 ## ⚠️ Notes
 
-- Some hotkeys may override default Windows behavior or use some known shortcuts (like ctrl-shift-m for mic mute toggle, like in Teams or Discord)
+- Some hotkeys may override default Windows behavior or use some known shortcuts (like Ctrl-Shift-M for mic mute toggle, like in Teams or Discord)
 - Adjust bindings to your workflow  
 
 ---
-
-## ⭐ Optional Enhancements
-
-Add a demo GIF later:
-
-```html
-<p align="center">
-  <img src="your-demo.gif" alt="demo">
-</p>
-```
