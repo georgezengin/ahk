@@ -1,0 +1,147 @@
+﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
+
+; ------------------------------------------------------------
+;  Volume & Media HOTKEYS
+; ------------------------------------------------------------
+; Mouse only
+
+; Win+mouse - volume and media controls using the wheel and buttons
+#WheelUp:: Send "{Volume_Up 1}"
+#WheelDown:: Send "{Volume_Down 1}"
+#MButton:: Send "{Volume_Mute}"
+#LButton:: Send "{Volume_Down 5}"
+#RButton:: Send "{Volume_Up 5}"
+
+; lctrl+win keys - media controls using mouse buttons with left ctrl
+<^#MButton:: Send "{Media_Play_Pause}"
+<^#LButton:: Send "{Media_Prev}"
+<^#RButton:: Send "{Media_Next}"
+
+; lalt+win - media controls using mouse buttons with left alt
+<!#LButton:: Send "{Media_Play_Pause}"
+<!#RButton:: Send "{Media_Stop}"
+
+; win+Keyboard - media controls using keyboard keys with win
+#m:: Send "{Volume_Mute}"
+#PgDn:: Send "{Media_Next}"
+#PgUp:: Send "{Media_Prev}"
+
+; lctrl+win p - play/pause
+<^#p:: Send "{Media_Play_Pause}"
+
+
+; ------------------------------------------------------------
+;  MUTE MICROPHONE — Ctrl + Shift + M
+; ------------------------------------------------------------
+
+^+m:: {
+    micMuted := SoundGetMute(,"Microphone")
+    SoundSetMute(!micMuted, , "Microphone")
+}
+
+; ^+m:: { ; Ctrl + Shift + M to toggle microphone mute
+;     local dev := "" ; Default to default recording device
+;     Loop {
+;         try {
+;             ; Get the IMMEndpoint interface for the device index
+;             ; IID_IMMEndpoint = {1BE09788-30D4-413D-AD2E-21012F6EE251}
+;             endpoint := SoundGetInterface("{1BE09788-30D4-413D-AD2E-21012F6EE251}", , A_Index)
+;             ; Call GetDataFlow (Index 3 in vtable): 0=Playback, 1=Capture
+;             try {
+;                 ComCall(3, endpoint, "uint*", &flow := 0)
+;             }
+;             catch Error as err {
+;                 flow := "ERR"
+;                 OutputDebug "Error calling GetDataFlow for device index " A_Index ": " err.Message
+;                 continue ; Skip to next device
+;             }
+            
+;             ; Get the device name for debugging
+;             devName := SoundGetName(, A_Index)
+;             OutputDebug "Device: " devName "`nData Flow: " (flow == 0 ? "Playback" : (flow == 1 ? "Capture" : "Unknown"))            
+;             if (flow == 1) { ; 1 = eCapture (Recording device)
+;                 try {
+;                     micMuted := SoundGetMute(, A_Index)
+;                     SoundSetMute(!micMuted, , A_Index)
+;                     OutputDebug "Muted device: " devName
+;                 }
+;                 catch Error as err {
+;                     ; Handle error if device not found or other issues
+;                     MsgBox "Error toggling mute for device: " devName "`n`nDetails: " err.Message
+;                 }
+;             }
+;         }
+;         catch {
+;             break ; Exit loop when no more devices are found
+;         }
+;     }
+; }
+
+; ------------------------------------------------------------
+;  DEBUG HOTKEYS
+; ------------------------------------------------------------
+
++#d:: {
+    msg := ""
+    loop {
+        try {
+            name := SoundGetName(, dev := A_Index)
+        }
+        catch {
+            break
+        }
+
+        try {
+            vol := Round(SoundGetVolume(, dev))
+        }
+        catch {
+            vol := "<Error retrieving volume>"
+        }
+
+        try {
+            iface := SoundGetInterface(dev, name, dev)
+            try {
+                iface.GetDataFlow(&flow)
+            }
+            catch {
+                flow := "ERR"
+            }
+        }
+        catch {
+            flow := "Err" dev
+            ;msg .= A_Index ": " name " | iface FAIL`n"
+            ;continue
+        }
+
+
+        msg .= A_Index " -> " Format("{:-40} < vol= {:2} >`n",  name, vol) ;flow= {:5} || , flow) ;" || vol=" vol "`n" ;" || flow=" flow "`n" 
+    }
+    A_Clipboard := msg
+    ;MsgBox msg "`n`n(Copied to clipboard)"
+    ShowTooltipUntilMouseMoves( msg )
+}
+
+ShowTooltipUntilMouseMoves(text) {
+    MouseGetPos &x0, &y0
+
+    ToolTip(text, x0 + 10, y0 + 10)
+
+    ; Create a bound callback and store it
+    global _tooltipWatcher := WatchMouseMove.Bind(x0, y0)
+
+    ; Start timer
+    SetTimer(_tooltipWatcher, 10)
+}
+
+WatchMouseMove(x0, y0) {
+    MouseGetPos &x, &y
+
+    if (x != x0 || y != y0) {
+        ToolTip() ; hide tooltip
+
+        ; Stop the timer using the SAME bound function
+        global _tooltipWatcher
+        SetTimer(_tooltipWatcher, 0)
+    }
+}

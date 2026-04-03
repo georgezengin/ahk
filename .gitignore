@@ -1,0 +1,7 @@
+*.exe 
+*.log 
+*.tmp 
+/backups
+/prod
+/.vscode
+
