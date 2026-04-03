@@ -187,13 +187,3 @@ Contributions are welcome.
 - Adjust bindings to your workflow  
 
 ---
-
-## ⭐ Optional Enhancements
-
-Add a demo GIF later:
-
-```html
-<p align="center">
-  <img src="your-demo.gif" alt="demo">
-</p>
-```
