@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Split-Flap Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a1a;
+            font-family: '3270 Nerd Font Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .clock-container {
+            display: flex;
+            gap: 8px;
+            padding: 20px;
+            background: #0d0d0d;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        .digit-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            color: #ff6811;;
+            font-size: 48px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .digit {
+            width: 60px;
+            height: 100px;
+            position: relative;
+            perspective: 200px;
+        }
+
+        .flap {
+            width: 100%;
+            height: 50%;
+            position: absolute;
+            left: 0;
+            overflow: hidden;
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 2px solid #333;
+        }
+
+        .flap-top {
+            top: 0;
+            border-radius: 4px 4px 0 0;
+            border-bottom: 1px solid #111;
+        }
+
+        .flap-bottom {
+            bottom: 0;
+            border-radius: 0 0 4px 4px;
+            border-top: 1px solid #444;
+        }
+
+        .flap span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 74px;
+            font-weight: bold;
+            color: #ff6811;
+            text-shadow: 0 0 10px rgba(255, 113, 18, 0.5);
+            font-family: '3270 Nerd Font Mono', monospace;
+        }
+
+        .flap-top span {
+            top: 8px;
+        }
+
+        .flap-bottom span {
+            bottom: 8px;
+        }
+
+        .flap-next {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .flap-next .flap-top {
+            transform-origin: bottom;
+        }
+
+        .flap-next .flap-bottom {
+            transform-origin: top;
+            transform: rotateX(90deg);
+        }
+
+        .digit.flipping .flap-next .flap-top {
+            animation: flipTop 0.3s ease-in forwards;
+        }
+
+        .digit.flipping .flap-next .flap-bottom {
+            animation: flipBottom 0.8s ease-out 0.15s forwards;
+        }
+
+        @keyframes flipTop {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(-90deg); }
+        }
+
+        @keyframes flipBottom {
+            0% { transform: rotateX(90deg); }
+            100% { transform: rotateX(0deg); }
+        }
+
+        .hinge {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #111;
+            top: 50%;
+            left: 0;
+            z-index: 10;
+        }
+
+        .date-display {
+            position: absolute;
+            bottom: 10px;
+            color: #c8bcbc;
+            font-size: 16px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <!-- Hours -->
+        <div class="digit-group">
+            <div class="digit" id="h1">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+            <div class="digit" id="h2">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator">:</div>
+
+        <!-- Minutes -->
+        <div class="digit-group">
+            <div class="digit" id="m1">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+            <div class="digit" id="m2">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator">:</div>
+
+        <!-- Seconds -->
+        <div class="digit-group">
+            <div class="digit" id="s1">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+            <div class="digit" id="s2">
+                <div class="flap flap-top"><span>0</span></div>
+                <div class="flap flap-bottom"><span>0</span></div>
+                <div class="hinge"></div>
+                <div class="flap-next">
+                    <div class="flap flap-top"><span>0</span></div>
+                    <div class="flap flap-bottom"><span>0</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="date-display" id="date"></div>
+
+    <script>
+        const previousValues = {};
+
+        function updateDigit(id, value) {
+            const digit = document.getElementById(id);
+            const current = digit.querySelectorAll('.flap span');
+            const next = digit.querySelectorAll('.flap-next span');
+            
+            if (previousValues[id] !== value) {
+                // Set the next value
+                next.forEach(span => span.textContent = value);
+                
+                // Trigger flip animation
+                digit.classList.add('flipping');
+                
+                // After animation, update current and reset
+                setTimeout(() => {
+                    current.forEach(span => span.textContent = value);
+                    digit.classList.remove('flipping');
+                }, 300);
+                
+                previousValues[id] = value;
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            updateDigit('h1', hours[0]);
+            updateDigit('h2', hours[1]);
+            updateDigit('m1', minutes[0]);
+            updateDigit('m2', minutes[1]);
+            updateDigit('s1', seconds[0]);
+            updateDigit('s2', seconds[1]);
+
+            // Update date
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: '2-digit' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-UK', dateOptions);
+        }
+
+        // Initial update
+        updateClock();
+        
+        // Update every second
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

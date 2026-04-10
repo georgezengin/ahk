@@ -1,5 +1,12 @@
 ﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
+; ============================
+; Media-Keys.ahk (main script)
+; ============================ 
+
+; This script defines global hotkeys for volume and media controls, as well as a hotkey to toggle microphone mute. It also includes debug hotkeys to list audio devices and their properties. The script uses the AppLauncher module to bind hotkeys for launching applications.
+
+;#Include "%A_ScriptDir%\AppLauncher.ahk" ; Include the AppLauncher module for activating or running applications
 
 ; ------------------------------------------------------------
 ;  Volume & Media HOTKEYS
@@ -30,6 +37,11 @@
 ; lctrl+win p - play/pause
 <^#p:: Send "{Media_Play_Pause}"
 
+<^#v:: {
+    ; Launch screensaver: WM_SYSCOMMAND (0x112) with SC_SCREENSAVE (0xF140)
+    SendMessage(0x112, 0xF140, 0,,"Program Manager")
+}
+
 
 ; ------------------------------------------------------------
 ;  MUTE MICROPHONE — Ctrl + Shift + M
@@ -39,6 +51,23 @@
     micMuted := SoundGetMute(,"Microphone")
     SoundSetMute(!micMuted, , "Microphone")
 }
+
+; ; Create instance and bind hotkeys
+; ; Bind Ctrl+Shift+C to Calculator
+; AppLauncher.BindHotkey("^+c", "Calculator", "calc.exe")
+
+; ; Bind Ctrl+Shift+N to Notepad
+; AppLauncher.BindHotkey("^+n", "ahk_class Notepad", "notepad.exe")
+
+; ; Spotify (example)
+; AppLauncher.BindHotkey("^+p", "Spotify", A_AppData "\Spotify\Spotify.exe")
+
+; start calculator with Ctrl + Shift + C
+^+c::ActivateOrRun("Calculator", "calc.exe")
+
+; start notepad with Ctrl + Shift + N
+^+n::ActivateOrRun("ahk_exe notepad.exe", "notepad.exe")
+
 
 ; ^+m:: { ; Ctrl + Shift + M to toggle microphone mute
 ;     local dev := "" ; Default to default recording device
@@ -143,5 +172,13 @@ WatchMouseMove(x0, y0) {
         ; Stop the timer using the SAME bound function
         global _tooltipWatcher
         SetTimer(_tooltipWatcher, 0)
+    }
+}
+
+ActivateOrRun(winTitle, exePath) {
+    if WinExist(winTitle) {
+        WinActivate()
+    } else {
+        Run(exePath)
     }
 }
