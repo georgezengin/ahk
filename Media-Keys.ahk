@@ -182,3 +182,96 @@ ActivateOrRun(winTitle, exePath) {
         Run(exePath)
     }
 }
+
+; ------------------------------------------------------------
+;  AIRPORT CLOCK — Win + Alt + C
+; ------------------------------------------------------------
+
+global ClockGui := ""
+global TimeText := ""
+global DateText := ""
+
+<!#z:: ToggleAirportClock()
+
+ToggleAirportClock() {
+    global ClockGui, TimeText, DateText
+    
+    ; Close existing clock if already open
+    if (IsObject(ClockGui)) {
+        SetTimer(UpdateClockDisplay, 0)
+        ClockGui.Destroy()
+        ClockGui := ""
+        ShowTooltipUntilMouseMoves("Airport Clock Closed") ;, "")
+        return
+    }
+    
+    ; --- Configuration ---
+    DIGIT_COLOR := "0xf95519"      ; IBM terminal green phosphor
+    BG_COLOR := "0x000000"         ; Very dark background
+    FONT_SIZE := 64                ; Digit size
+    FONT_NAME := "3270 Nerd Font Mono"  ; IBM terminal-like font (monospace)
+    OPACITY := 240                 ; Window transparency (0-255)
+    ALWAYS_ON_TOP := true
+
+    ; --- Create GUI ---
+    ClockGui := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x20") ; Click-through (WS_EX_TRANSPARENT)
+    ClockGui.BackColor := BG_COLOR
+    ClockGui.SetFont("s" FONT_SIZE " c" DIGIT_COLOR, FONT_NAME)
+
+    ; Create time display (wider to fit seconds)
+    TimeText := ClockGui.Add("Text", "x20 y20 w520 Center", "00:00:00")
+
+    ; Create date display
+    ClockGui.SetFont("s16 c0xc0cfc0")
+    DateText := ClockGui.Add("Text", "x20 y100 w500 Center", "")
+
+    ; Show window (default position: top-right)
+    ClockGui.Show("x" (A_ScreenWidth - 580) " y50 w560 h140 NoActivate")
+    WinSetTransparent(76, ClockGui)
+
+    ; Make window click-through after showing (so we can drag first)
+    ; We'll use Ctrl+Win+C to toggle click-through mode
+
+    ; --- Update Timer ---
+    SetTimer(UpdateClockDisplay, 1000)
+    UpdateClockDisplay()
+    
+    ShowTooltipUntilMouseMoves("Airport Clock Started`nClick-through mode ON`nCtrl-win-c to toggle`nEsc to close")
+
+    ; --- Dragging with Right-Click ---
+    ; Use WM_NCHITTEST to make the window draggable anywhere
+    OnMessage(0x84, WM_NCHITTEST)
+
+    WM_NCHITTEST(wParam, lParam, msg, hwnd) {
+        global ClockGui
+        if (hwnd = ClockGui.Hwnd)
+            return 2  ; HTCAPTION - allows dragging the window
+    }
+}
+
+UpdateClockDisplay() {
+    global TimeText, DateText
+    if (!IsObject(TimeText))
+        return
+    currentTime := FormatTime(, "HH:mm:ss")
+    TimeText.Value := currentTime
+    currentDate := FormatTime(, "dddd - MMMM dd - yyyy")
+    DateText.Value := currentDate
+}
+
+; Ctrl+Win+C to toggle click-through mode (global hotkey - works even when click-through is on)
+^#c:: {
+    global ClockGui
+    static clickThrough := true
+    if (IsObject(ClockGui)) {
+        clickThrough := !clickThrough
+        
+        if clickThrough {
+            ClockGui.Opt("+E0x20")  ; Click-through on
+            ShowTooltipUntilMouseMoves("Airport Clock Click-through ON")
+        } else {
+            ClockGui.Opt("-E0x20")  ; Click-through off (allows interaction)
+            ShowTooltipUntilMouseMoves("Airport Clock Click-through OFF - Drag anywhere")
+        }
+    }
+}
